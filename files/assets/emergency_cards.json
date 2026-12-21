@@ -1,0 +1,456 @@
+{
+ "checked": "2026-12-20",
+ "note": "Checked emergency steps. Shown word for word, before any AI answer. Each card names its official source. Review every 12 months.",
+ "cards": [
+  {
+   "id": "cpr",
+   "match": "cpr|not breathing|isn'?t breathing|stopped breathing|unconscious|unresponsive|collaps|no pulse|cardiac arrest|\\baed\\b|defibrillat",
+   "title": "Not breathing or unresponsive",
+   "call": "911",
+   "steps": [
+    "Call 911 and put the phone on speaker.",
+    "Push hard and fast in the center of the chest: 100 to 120 pushes a minute, at least 2 inches deep.",
+    "Use an AED as soon as one is there. Turn it on and follow its voice.",
+    "Keep pushing until help takes over or they start breathing normally."
+   ],
+   "source": "American Heart Association (Hands-Only CPR)"
+  },
+  {
+   "id": "bleeding",
+   "match": "bleed|blood|cut |cut$|cut his|cut her|cut my|cut their|wound|gash|stab|laceration|tourniquet",
+   "title": "Heavy bleeding",
+   "call": "911",
+   "steps": [
+    "Call 911.",
+    "Press hard on the wound with a clean cloth. Don't lift it to check; add more cloth on top.",
+    "Arm or leg still bleeding through firm pressure: put a tourniquet 2 to 3 inches above the wound (not on a joint) and tighten until the bleeding stops. Write down the time.",
+    "Keep them lying down and warm until help arrives."
+   ],
+   "source": "Stop the Bleed (American College of Surgeons)"
+  },
+  {
+   "id": "burn",
+   "match": "burn|scald",
+   "title": "Burns",
+   "call": "911 for large or deep burns",
+   "steps": [
+    "Cool the burn under cool running water for at least 10 minutes (up to 20).",
+    "Take off rings and anything tight before it swells.",
+    "No ice, butter or creams.",
+    "Cover loosely with a clean non-stick dressing or plastic wrap.",
+    "Call 911 for large or deep burns, burns on the face, hands, feet or groin, chemical or electrical burns, or if they breathed in smoke."
+   ],
+   "source": "Mayo Clinic; American Red Cross"
+  },
+  {
+   "id": "heatstroke",
+   "match": "heat ?stroke|overheat|confused.*(hot|heat|degrees)|(hot|heat|degrees).*confus|not sweating|stopped sweating|heat exhaustion|fainted.*heat|(dizzy|faint|sweating|cramps).*(heat|hot)|(heat|hot).*(dizzy|faint|sweating)",
+   "title": "Heat stroke",
+   "call": "911",
+   "steps": [
+    "Confusion, fainting or very hot skin in the heat is heat stroke, an emergency. Call 911.",
+    "Move them to shade or the coolest place and take off outer clothing.",
+    "Cool them fast: cold water on the skin, wet cloths and a fan, ice packs on the neck, armpits and groin.",
+    "Nothing to drink unless they are fully awake and not vomiting."
+   ],
+   "source": "CDC (NIOSH heat illness); MedlinePlus"
+  },
+  {
+   "id": "co",
+   "match": "carbon monoxide|\\bco\\b|co alarm|co detector|fumes|headache.*(generator|heater|grill|stove)|(generator|heater).*headache|grill (inside|indoors)|(inside|indoors).*grill|(gas )?stove to heat|oven to heat|heat the house with",
+   "title": "Carbon monoxide",
+   "call": "911",
+   "steps": [
+    "Signs are like the flu: headache, dizziness, weakness, upset stomach, vomiting, chest pain, confusion. People who are asleep can die before they notice.",
+    "Get everyone outside into fresh air now, pets too.",
+    "Call 911 from outside. Don't go back in until responders say it's safe.",
+    "Prevent it: generators and grills outside only, more than 20 feet from windows, doors and vents, and a battery CO alarm on every floor."
+   ],
+   "source": "CDC (Carbon Monoxide Poisoning Basics)"
+  },
+  {
+   "id": "food",
+   "match": "fridge|refrigerator|freezer|food.*(safe|ok|okay|good|spoil|bad)|spoil|thaw|taste.*(milk|food|meat)|is the food|food (fine|good|ok)",
+   "title": "Food after the power goes out",
+   "call": "",
+   "steps": [
+    "Keep the fridge and freezer closed.",
+    "A closed fridge keeps food safe about 4 hours. After 4 hours without power, throw out meat, poultry, fish, eggs, milk and leftovers.",
+    "A full freezer stays safe about 48 hours (about 24 if half full).",
+    "Never taste food to check it. When in doubt, throw it out."
+   ],
+   "source": "FoodSafety.gov (USDA, FDA, CDC)"
+  },
+  {
+   "id": "water",
+   "match": "water.*(safe|drink|clean|treat|purif|creek|river|lake)|(clean|safe|purify|treat|filter|drinkable|drinking)\\s+(the\\s+|my\\s+|our\\s+)?water|rain ?water|boil water|bleach.*water|water.*bleach|purif|filter.*water",
+   "title": "Making water safe",
+   "call": "",
+   "steps": [
+    "Bottled water first if you have it.",
+    "Cloudy water: let it settle, then pour it through a clean cloth or coffee filter.",
+    "Boil: a rolling boil for 1 minute (3 minutes above 6,500 feet), then let it cool.",
+    "Or bleach, plain unscented only: 8 drops of 6% bleach (or 6 drops of 8.25%) per gallon. Double it for cloudy or very cold water. Stir and wait 30 minutes."
+   ],
+   "source": "CDC (Make Water Safe in an Emergency); EPA"
+  },
+  {
+   "id": "generator",
+   "match": "generator(?!.*headache)",
+   "title": "Generator safety",
+   "call": "",
+   "steps": [
+    "Outside only, more than 20 feet from windows, doors and vents.",
+    "Never in a garage, basement, porch or carport, even with the door open.",
+    "Battery CO alarm inside while it runs.",
+    "Keep it dry, and let it cool before refueling."
+   ],
+   "source": "CDC; FEMA Ready.gov"
+  },
+  {
+   "id": "outage",
+   "match": "power.*(out|down|went)|outage|blackout|no power|no electric|lights (are )?out|lost power|power (is )?off",
+   "title": "Power is out",
+   "call": "",
+   "steps": [
+    "Unplug big electronics so a surge doesn't hit them when power returns.",
+    "Keep the fridge and freezer shut (food is safe about 4 hours in the fridge, about 48 in a full freezer).",
+    "Flashlights, not candles.",
+    "Any generator outside only, more than 20 feet from the house.",
+    "Check on neighbors who are older, sick or alone."
+   ],
+   "source": "FEMA Ready.gov; FoodSafety.gov"
+  },
+  {
+   "id": "chest",
+   "match": "chest pain|chest hurts|heart attack|chest pressure|tight chest",
+   "title": "Chest pain",
+   "call": "911",
+   "steps": [
+    "Call 911 right away. Don't drive yourself.",
+    "Sit down and rest. Unlock the door for responders.",
+    "Aspirin only if the 911 operator tells you to.",
+    "If they stop responding and aren't breathing normally, start CPR."
+   ],
+   "source": "American Heart Association; Mayo Clinic"
+  },
+  {
+   "id": "poison",
+   "match": "poison|swallow|ingest|overdose|drank|ate (some|a|the)|ate (chocolate|grapes|raisins|xylitol|rat poison)",
+   "title": "Poisoning",
+   "call": "Poison Control 1-800-222-1222",
+   "steps": [
+    "Call Poison Control: 1-800-222-1222, any time, free.",
+    "Call 911 if they aren't breathing, are having a seizure or won't wake up.",
+    "Don't make them vomit unless Poison Control tells you to.",
+    "For a pet: ASPCA Animal Poison Control 888-426-4435 (a fee may apply)."
+   ],
+   "source": "Poison Control (America's Poison Centers)"
+  },
+  {
+   "id": "snake",
+   "match": "snake",
+   "title": "Snakebite",
+   "call": "911",
+   "steps": [
+    "Call 911. Don't drive yourself if you can avoid it.",
+    "Keep still and calm. Keep the bite at about heart level.",
+    "Take off rings, watches and tight clothing near the bite.",
+    "No tourniquet, no ice, no cutting, no sucking out venom."
+   ],
+   "source": "CDC (NIOSH venomous snakes); MedlinePlus"
+  },
+  {
+   "id": "choking",
+   "match": "chok",
+   "title": "Choking",
+   "call": "911",
+   "steps": [
+    "If they can cough or talk, let them keep coughing.",
+    "If they can't breathe, cough or talk: call 911, then give firm thrusts just above the belly button, inward and upward, until the object comes out.",
+    "If they stop responding, start CPR."
+   ],
+   "source": "American Red Cross; American Heart Association"
+  },
+  {
+   "id": "tornado",
+   "match": "tornado",
+   "title": "Tornado warning",
+   "call": "",
+   "steps": [
+    "Go now to a basement or a small room with no windows on the lowest floor (bathroom, closet, inner hallway).",
+    "Get under something sturdy and cover your head and neck.",
+    "In a mobile home or car, get to a sturdy building if you can.",
+    "Stay there until the warning ends."
+   ],
+   "source": "National Weather Service; FEMA Ready.gov"
+  },
+  {
+   "id": "hurricane",
+   "match": "hurricane|storm surge|tropical storm",
+   "title": "Hurricane",
+   "call": "",
+   "steps": [
+    "Know your evacuation zone. If you're told to leave, leave.",
+    "Staying: an interior room away from windows. The calm eye is not the end.",
+    "Charge phones and batteries, fill the car, get cash, water and medicines.",
+    "After: stay out of flood water; generators outside only."
+   ],
+   "source": "National Hurricane Center; FEMA Ready.gov"
+  },
+  {
+   "id": "flood",
+   "match": "flood|water (is )?(coming|in the house|rising)|rising water|sweep.*car|car.*(swept|float)|how deep.*water",
+   "title": "Flooding",
+   "call": "911 if trapped",
+   "steps": [
+    "Never walk or drive through flood water. 6 inches can knock you down; 12 inches can float a car. Turn around, don't drown.",
+    "Water rising fast: get out if told to, or go to the highest floor (not a closed attic).",
+    "Don't touch electrical things if you're wet or standing in water.",
+    "Call 911 if you're trapped."
+   ],
+   "source": "National Weather Service; FEMA Ready.gov"
+  },
+  {
+   "id": "gas",
+   "match": "gas leak|smell gas|smells like gas|rotten egg",
+   "title": "Gas smell",
+   "call": "911",
+   "steps": [
+    "Leave now. Don't flip switches, light anything or use a phone inside.",
+    "Call 911 or the gas company from outside, away from the house.",
+    "Don't go back in until they say it's safe."
+   ],
+   "source": "FEMA Ready.gov; US DOT PHMSA"
+  },
+  {
+   "id": "fire",
+   "match": "(house|kitchen|grease|stove|room|building) fire|on fire|fire in|smoke alarm|smoke in the|fire alarm",
+   "title": "Fire",
+   "call": "911",
+   "steps": [
+    "Get out and stay out. Stay low under smoke.",
+    "Close doors behind you.",
+    "Call 911 from outside. Never go back in."
+   ],
+   "source": "FEMA Ready.gov; NFPA"
+  },
+  {
+   "id": "insulin",
+   "match": "insulin|medicine.*(cold|fridge)|meds.*(cold|fridge)",
+   "title": "Insulin with no power",
+   "call": "",
+   "steps": [
+    "Most insulin stays good out of the fridge for up to 28 days between 59 and 86 °F. Check the label; some brands differ.",
+    "Keep it out of heat and sun. A cooler with ice works, but don't let insulin touch the ice.",
+    "Throw out insulin that froze.",
+    "Unsure? Call your pharmacist."
+   ],
+   "source": "FDA (Insulin storage in an emergency)"
+  },
+  {
+   "id": "formula",
+   "match": "formula|baby bottle|infant",
+   "title": "Baby formula",
+   "call": "",
+   "steps": [
+    "Ready-to-feed formula is safest. It needs no water.",
+    "Powdered formula: use bottled water, or water boiled and then cooled.",
+    "With no fridge, mix a fresh bottle for each feeding and throw out what's left.",
+    "No safe water to wash bottles? Feed from a clean disposable cup."
+   ],
+   "source": "CDC (Infant feeding in emergencies)"
+  },
+  {
+   "id": "wildfire",
+   "match": "wildfire|wild fire|fire smoke|smoke outside|smoky|red flag",
+   "title": "Wildfire or smoke outside",
+   "call": "911 if fire is near",
+   "steps": [
+    "Leave right away if officials say to. Don't wait.",
+    "Smoke outside: stay inside with windows and doors shut; run AC on recirculate or use an air purifier.",
+    "Outdoors, an N95 mask helps; cloth and dust masks don't.",
+    "People with asthma or heart problems: stay inside and keep medicines close."
+   ],
+   "source": "EPA AirNow; CDC; FEMA Ready.gov"
+  },
+  {
+   "id": "powerline",
+   "match": "power ?line|downed line|line down|wire (down|on)",
+   "title": "Downed power line",
+   "call": "911 or the power company",
+   "steps": [
+    "Stay at least 35 feet away and keep others and pets back. Treat every line as live.",
+    "Call 911 or the power company.",
+    "Never touch the line or anything touching it, like a tree, fence or car.",
+    "In a car touching a line: stay inside until help arrives, unless it's on fire."
+   ],
+   "source": "FEMA Ready.gov; utility safety guidance (OSHA)"
+  },
+  {
+   "id": "lightning",
+   "match": "lightning|thunder",
+   "title": "Lightning",
+   "call": "",
+   "steps": [
+    "Go inside a building or a hard-top car now. When thunder roars, go indoors.",
+    "Stay away from trees, open fields, water and metal fences.",
+    "Wait 30 minutes after the last thunder before going out.",
+    "Indoors: stay off corded phones and out of the shower during the storm."
+   ],
+   "source": "National Weather Service"
+  },
+  {
+   "id": "earthquake",
+   "match": "earthquake|shaking",
+   "title": "Earthquake",
+   "call": "",
+   "steps": [
+    "Drop to your hands and knees, cover your head and neck under a sturdy table, and hold on.",
+    "Stay inside until the shaking stops. Don't run outside or stand in a doorway.",
+    "After: check for injuries, gas smells and damage. Expect aftershocks."
+   ],
+   "source": "FEMA Ready.gov; USGS"
+  },
+  {
+   "id": "allergy",
+   "match": "allerg|anaphyla|swelling.*(breath|throat|face)|(face|throat|tongue).*swell|epipen|bee sting|stung",
+   "title": "Severe allergic reaction",
+   "call": "911",
+   "steps": [
+    "Trouble breathing, or a swollen face, lips or throat: call 911.",
+    "Use their epinephrine auto-injector (EpiPen) if they have one, in the outer thigh.",
+    "Keep them lying down, or sitting up if breathing is easier. A second dose can be given after 5 to 15 minutes if no better and one is there.",
+    "For a bee sting, scrape the stinger out sideways."
+   ],
+   "source": "American Red Cross; Mayo Clinic"
+  },
+  {
+   "id": "nosebleed",
+   "match": "nosebleed|nose bleed|bloody nose",
+   "title": "Nosebleed",
+   "call": "",
+   "steps": [
+    "Sit up and lean forward, not back.",
+    "Pinch the soft part of the nose firmly for 10 to 15 minutes without letting go.",
+    "Get help if it won't stop after 20 minutes, or after a hard hit to the head."
+   ],
+   "source": "Mayo Clinic"
+  },
+  {
+   "id": "hypothermia",
+   "match": "hypotherm|frostbite|freezing cold|so cold|can.?t get warm|shivering",
+   "title": "Hypothermia",
+   "call": "911",
+   "steps": [
+    "Signs: shivering, slurred speech, confusion, very sleepy, clumsy. Shivering can stop when it gets worse.",
+    "Call 911. Get them out of the cold and out of wet clothes.",
+    "Warm the middle of the body first with dry blankets; skin-to-skin works.",
+    "Warm drinks only if they're awake. No alcohol."
+   ],
+   "source": "CDC (Winter Weather); Mayo Clinic"
+  },
+  {
+   "id": "warm",
+   "match": "stay warm|keep warm|no heat|heat(er)? (is )?(out|broke)|cold house|freez(e|ing) (house|inside)",
+   "title": "Staying warm with no heat",
+   "call": "",
+   "steps": [
+    "Pick one small room, close it off, and cover the windows with blankets.",
+    "Dress in layers, hats and dry socks. Sleep together under several blankets.",
+    "Never use an oven, gas stove, grill or generator to heat the house; carbon monoxide kills.",
+    "Let faucets drip so pipes don't freeze."
+   ],
+   "source": "CDC (Winter Weather); FEMA Ready.gov"
+  },
+  {
+   "id": "toilet",
+   "match": "toilet|flush|sewer|bathroom.*(no water|broke)",
+   "title": "Toilet with no water",
+   "call": "",
+   "steps": [
+    "Toilet still works if you pour a bucket of water (about a gallon) quickly into the bowl. Use non-drinking water.",
+    "No water or the sewer is backed up: line the toilet or a bucket with two heavy trash bags; add a little kitty litter or sawdust after each use.",
+    "Tie bags off and keep them in a covered can outside.",
+    "Wash or sanitize hands every time."
+   ],
+   "source": "CDC (Emergency sanitation); FEMA Ready.gov"
+  },
+  {
+   "id": "gobag",
+   "match": "go.?bag|bug.?out|evacuation bag|emergency kit|what to pack|72.?hour",
+   "title": "Go-bag",
+   "call": "",
+   "steps": [
+    "Water (1 gallon per person per day for 3 days) and easy food.",
+    "Medicines for a week, copies of prescriptions, glasses.",
+    "Phone charger and power bank, flashlight, radio, extra batteries.",
+    "Copies of IDs and insurance, cash in small bills.",
+    "First aid kit, masks, change of clothes, pet food and leash."
+   ],
+   "source": "FEMA Ready.gov; American Red Cross"
+  },
+  {
+   "id": "phone",
+   "match": "charge (my |the |a )?phone|phone (battery|charge|dying|dead|last)|battery last|save battery",
+   "title": "Phone battery",
+   "call": "",
+   "steps": [
+    "Turn on Low Power Mode and turn the screen brightness down.",
+    "Text instead of calling; close apps; turn off Wi-Fi and Bluetooth if you're not using them.",
+    "Charge from a power bank, the power station or the car (engine running, outside, never in a closed garage).",
+    "Airplane mode when you don't need a signal."
+   ],
+   "source": "FEMA Ready.gov; FCC"
+  },
+  {
+   "id": "comms",
+   "match": "internet (is )?(down|out)|no internet|cell (service|towers?) (down|out)|no signal|atm|cards? (aren.?t|not|don.?t) work|can.?t pay|payments? down",
+   "title": "Phones, internet or payments down",
+   "call": "",
+   "steps": [
+    "Texts often get through when calls don't. Keep messages short.",
+    "A battery or hand-crank radio gives news and official updates.",
+    "Use cash; keep small bills on hand.",
+    "Agree on an out-of-area contact everyone checks in with."
+   ],
+   "source": "FEMA Ready.gov; FCC"
+  },
+  {
+   "id": "radio",
+   "match": "radio|noaa|weather channel",
+   "title": "Weather radio",
+   "call": "",
+   "steps": [
+    "NOAA Weather Radio broadcasts 24/7 on 7 channels between 162.400 and 162.550 MHz.",
+    "Set it to your county's code (SAME) so it only alarms for your area.",
+    "Keep batteries in it or use a hand-crank model."
+   ],
+   "source": "National Weather Service (NOAA Weather Radio)"
+  },
+  {
+   "id": "scam",
+   "match": "scam|fema.*(bank|money|info|pay|text|call)|(text|call|email).*(bank|account|ssn|social security)",
+   "title": "Disaster scams",
+   "call": "",
+   "steps": [
+    "FEMA and real agencies never ask for money or bank details by text or phone to get help.",
+    "Don't click links or share codes. Hang up and call the official number yourself (FEMA: 1-800-621-3362).",
+    "Apply for aid only at DisasterAssistance.gov or a FEMA center."
+   ],
+   "source": "FEMA; FTC"
+  },
+  {
+   "id": "windows",
+   "match": "tape (the )?windows|board (up )?windows|shutters|plywood",
+   "title": "Protecting windows",
+   "call": "",
+   "steps": [
+    "Don't tape windows. Tape doesn't stop breaking glass and can make bigger, sharper pieces.",
+    "Use storm shutters or 5/8-inch plywood cut to fit and fastened to the frame.",
+    "During the storm, stay in an interior room away from windows."
+   ],
+   "source": "National Hurricane Center; FEMA"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- Kore Zero offline map for the iPhone. The phone serves this page, the map library, fonts and the saved
+     map tiles itself, so it works with the Mac off and no internet. -->
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+html,body,#map{margin:0;height:100%;background:#03070c;font-family:-apple-system,system-ui,sans-serif}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+.bar button{flex:1;min-width:70px;padding:12px 8px;border-radius:14px;border:1px solid rgba(79,195,247,.35);background:rgba(8,14,22,.88);color:#e3edf7;font:600 15px -apple-system,system-ui;-webkit-backdrop-filter:blur(10px)}
+.bar button:active{background:#4fc3f7;color:#03121d}
+.home{width:22px;height:22px;border-radius:50%;background:#4fc3f7;border:3px solid #03070c;box-shadow:0 0 0 3px rgba(79,195,247,.45)}
+.me{width:16px;height:16px;border-radius:50%;background:#2ee66b;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,230,107,.25)}
+.note{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));padding:10px 14px;border-radius:12px;background:rgba(8,14,22,.9);color:#c9d6e2;font-size:14px;display:none;z-index:5}
+.maplibregl-ctrl-attrib{font-size:12px}
+.bar button.pin{flex:1.3;background:#ef5b5b;border-color:#ef5b5b;color:#fff}
+.bar button.pin.on{background:#fff;color:#c62828;border-color:#fff}
+.upin{width:30px;height:38px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.upin svg{width:100%;height:100%;display:block}.upin path{fill:#ef5b5b;stroke:#fff;stroke-width:1.6}.upin circle{fill:#fff}
+.upin.done path{fill:#8b9fb3}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#11161d;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 30px rgba(0,0,0,.5);color:#e9eef4;transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet h3{margin:0 0 4px;font-size:20px}.sheet p{margin:0 0 12px;color:#a9b4c0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{padding:9px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e9eef4;font:500 15px -apple-system,system-ui}
+.chips button.on{background:#4fc3f7;color:#03121d;border-color:#4fc3f7}
+.sheet input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0a0e13;color:#e9eef4;font-size:17px}
+.sbtns{display:flex;gap:10px;margin-top:12px}.sbtns button{flex:1;padding:14px;border-radius:14px;border:0;font:700 17px -apple-system,system-ui}
+.sbtns .ok{background:#4fc3f7;color:#03121d}.sbtns .no{background:rgba(255,255,255,.08);color:#e9eef4}
+.sbtns .del{background:rgba(239,91,91,.18);color:#ff8f8f}
+
+.osr{position:fixed;z-index:15;top:calc(env(safe-area-inset-top) + 6px);left:112px;right:10px}
+.osr input{width:100%;box-sizing:border-box;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:rgba(10,14,19,.92);
+  color:#e9eef4;font:16px -apple-system,system-ui;padding:0 48px 0 16px;outline:none;-webkit-appearance:none}
+.osr input:focus{border-color:#4fc3f7}
+.okb{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:18px;border:0;background:transparent;color:#4fc3f7;display:grid;place-items:center;padding:0}
+.okb svg{width:24px;height:24px}
+.okb.rec{background:#4fc3f7;color:#03121d;animation:okp 1.2s ease-in-out infinite}
+.okb.busy svg{animation:oks 1s linear infinite}
+@keyframes okp{0%,100%{box-shadow:0 0 0 0 rgba(79,195,247,.6)}50%{box-shadow:0 0 0 8px rgba(79,195,247,0)}}
+@keyframes oks{to{transform:rotate(360deg)}}
+.ores{margin-top:6px;background:rgba(14,19,26,.96);border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ores .say{display:flex;gap:8px;padding:12px 12px 11px 14px;font:600 15px/1.4 -apple-system,system-ui;color:#e9eef4}
+.ores .say button{margin-left:auto;border:0;background:none;color:#8b9fb3;font-size:16px;padding:0 2px}
+.ores .row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:#e9eef4;text-align:left;font-family:inherit}
+.ores .row.on{background:rgba(79,195,247,.12)}
+.ores .row b{display:block;font:600 15px -apple-system,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ores .row small{display:block;font-size:13px;color:#a9b4c0;text-transform:capitalize}
+.ores .row span{flex:1;min-width:0}.ores .row em{font-style:normal;font-size:13px;color:#a9b4c0;flex:none}
+.ores.fold .row:not(.on){display:none}
+.ores .more{display:block;width:100%;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:#4fc3f7;font:600 14px -apple-system,system-ui;padding:10px 12px;text-align:left}
+.smk{width:22px;height:22px;border-radius:50%;background:#4fc3f7;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+</style></head><body>
+<div id="map"></div>
+<div class="note" id="note"></div>
+<div class="bar"><button id="b-pin" class="pin">Drop a pin</button><button id="b-home">Home</button><button id="b-me">Where am I</button><button id="b-fl">Florida</button></div>
+<div class="sheet" id="sheet"></div>
+<div class="osr"><input id="oq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ask Kore: a place or city"><button class="okb" id="okb" aria-label="Ask Kore by voice"><svg viewBox="0 0 32 32"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9.5 21.6 12.7v6.6L16 22.5l-5.6-3.2v-6.6z" fill="currentColor" opacity=".3"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg></button><div class="ores" id="ores" hidden></div></div>
+<script src="maplibre-gl.js"></script>
+<script src="basemaps.js"></script>
+<script>
+// Inside the app, location comes from the app itself (one normal iOS prompt, never a second "127.0.0.1" one).
+if (window.webkit && webkit.messageHandlers && webkit.messageHandlers.kz && navigator.geolocation) {
+  const waits = [];
+  window.kzWhere = (la, lo) => waits.splice(0).forEach(([ok, bad]) => la == null ? bad && bad({code: 1, message: 'no location'})
+    : ok({coords: {latitude: la, longitude: lo, accuracy: 30}, timestamp: Date.now()}));
+  navigator.geolocation.getCurrentPosition = (ok, bad) => { waits.push([ok, bad]); webkit.messageHandlers.kz.postMessage({type: 'where'}); };
+}
+const O = location.origin, FL = [-87.7, 24.3, -79.8, 31.1];
+const note = t => { const n = document.getElementById('note'); n.textContent = t; n.style.display = t ? 'block' : 'none'; if (t) setTimeout(() => n.style.display = 'none', 6000); };
+function style() {
+  const sources = {
+    world: {type:'vector', tiles:[O + '/tiles/streets/{z}/{x}/{y}.pbf'], maxzoom:6, attribution:'© OpenStreetMap'},
+    fl:    {type:'vector', tiles:[O + '/tiles/streets/{z}/{x}/{y}.pbf'], minzoom:7, maxzoom:15, bounds:FL},
+    night: {type:'raster', tiles:[O + '/tiles/night/{z}/{x}/{y}.png'], tileSize:256, maxzoom:5},
+    nightfl: {type:'raster', tiles:[O + '/tiles/night/{z}/{x}/{y}.png'], tileSize:256, minzoom:6, maxzoom:8, bounds:FL},
+  };
+  let pm;
+  try {
+    const flav = Object.assign(basemaps.namedFlavor('dark'), {background:'#03070c', earth:'#0a121b', water:'#02060b', park_a:'#0c1a17', park_b:'#0c1a17', wood_a:'#0b1814', wood_b:'#0b1814',
+      buildings:'#16222f', boundaries:'#3a5168', country_label:'#8fb3cc', state_label:'#5f7d96', city_label:'#c9dcea', roads_label_major:'#8aa3b8'});
+    const lw = basemaps.layers('world', flav, {lang:'en'}), lf = basemaps.layers('fl', flav, {lang:'en'});
+    lf.forEach(l => { l.id = 'fl-' + l.id; if (l.type === 'background') l._drop = 1; });
+    pm = [...lw, ...lf.filter(l => !l._drop)];
+  } catch (e) { pm = [{id:'background', type:'background', paint:{'background-color':'#03070c'}}]; }
+  const fills = pm.filter(l => l.type === 'fill' || l.type === 'background'), rest = pm.filter(l => !(l.type === 'fill' || l.type === 'background'));
+  const op = ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 0.35, 12, 0];
+  const layers = [...fills,
+    {id:'img-night', type:'raster', source:'night', paint:{'raster-opacity':op, 'raster-fade-duration':0}},
+    {id:'img-nightfl', type:'raster', source:'nightfl', paint:{'raster-opacity':op, 'raster-fade-duration':0}}, ...rest];
+  return {version:8, glyphs:O + '/map/fonts/{fontstack}/{range}.pbf', sprite:O + '/map/sprites/dark', sources, layers};
+}
+let HOME = {lat:28.9, lon:-81.27};
+const map = new maplibregl.Map({container:'map', style:style(), center:[HOME.lon, HOME.lat], zoom:10, attributionControl:{compact:true}, maxPitch:0, dragRotate:false});
+map.touchZoomRotate.disableRotation();
+const el = document.createElement('div'); el.className = 'home';
+const homeMk = new maplibregl.Marker({element:el}).setLngLat([HOME.lon, HOME.lat]).addTo(map);
+fetch(O + '/data/home.json').then(r => r.json()).then(h => { HOME = h; homeMk.setLngLat([h.lon, h.lat]); map.jumpTo({center:[h.lon, h.lat]}); }).catch(() => {});
+const fly = (c, z) => map.flyTo({center:c, zoom:z, speed:1.6, essential:true});
+document.getElementById('b-home').onclick = () => fly([HOME.lon, HOME.lat], 13);
+document.getElementById('b-fl').onclick = () => fly([-82.6, 27.9], 6);
+let meMk = null;
+document.getElementById('b-me').onclick = () => {
+  if (!navigator.geolocation) return note('Location is not available.');
+  note('Finding you… GPS works without signal, but can take a minute outside.');
+  navigator.geolocation.getCurrentPosition(p => {
+    const ll = [p.coords.longitude, p.coords.latitude];
+    if (!meMk) { const e = document.createElement('div'); e.className = 'me'; meMk = new maplibregl.Marker({element:e}).addTo(map); }
+    meMk.setLngLat(ll); fly(ll, 15); note('');
+  }, () => note('Couldn’t get your location. Check that Location is allowed for Kore Zero in Settings.'), {enableHighAccuracy:true, timeout:60000, maximumAge:30000});
+};
+
+/* ---------- pins with a note ("tree down here"): saved on the phone, sent to the Mac later ---------- */
+const send = m => { try { webkit.messageHandlers.kz.postMessage(m); } catch (e) {} };
+const PIN_SVG = '<svg viewBox="0 0 24 30"><path d="M12 29s10-9.2 10-17A10 10 0 0 0 2 12c0 7.8 10 17 10 17z"/><circle cx="12" cy="12" r="4"/></svg>';
+const QUICK = ['Tree down', 'Power line down', 'Flooding', 'Road blocked', 'Needs help', 'Water here', 'Gas open', 'Store open'];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const sheet = document.getElementById('sheet');
+let pinning = false, pinMks = [];
+const closeSheet = () => sheet.classList.remove('show');
+function pinMode(on) { pinning = on; const b = document.getElementById('b-pin'); b.classList.toggle('on', on); b.textContent = on ? 'Tap the spot…' : 'Drop a pin'; note(on ? 'Tap the map where it is. Tap “Tap the spot…” again to cancel.' : ''); }
+document.getElementById('b-pin').onclick = () => { closeSheet(); pinMode(!pinning); };
+map.on('click', e => {
+  if (!pinning) return; pinMode(false);
+  const ll = e.lngLat;
+  const tmp = document.createElement('div'); tmp.className = 'upin'; tmp.innerHTML = PIN_SVG;
+  const mk = new maplibregl.Marker({element: tmp, anchor: 'bottom'}).setLngLat(ll).addTo(map);
+  sheet.innerHTML = `<h3>What's here?</h3><p>Pick one or type a note. It's saved on this phone.</p>
+    <div class="chips">${QUICK.map(q => `<button type="button">${q}</button>`).join('')}</div>
+    <input id="pt" maxlength="200" placeholder="Note (optional)" enterkeyhint="done">
+    <div class="sbtns"><button class="no" id="pno">Cancel</button><button class="ok" id="pok">Save pin</button></div>`;
+  sheet.classList.add('show');
+  const inp = document.getElementById('pt');
+  sheet.querySelectorAll('.chips button').forEach(b => b.onclick = () => { sheet.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b)); inp.value = b.textContent; });
+  document.getElementById('pno').onclick = () => { mk.remove(); closeSheet(); };
+  document.getElementById('pok').onclick = () => { send({type: 'pin', text: inp.value.trim() || 'Pin', lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6)}); mk.remove(); closeSheet(); inp.blur(); };
+});
+window.kzPins = pins => {
+  pinMks.forEach(m => m.remove()); pinMks = [];
+  for (const p of pins) {
+    const el = document.createElement('div'); el.className = 'upin' + (p.done ? ' done' : ''); el.innerHTML = PIN_SVG;
+    el.onclick = ev => { ev.stopPropagation();
+      sheet.innerHTML = `<h3>${esc(p.text)}</h3><p>${esc(p.when)}</p><div class="sbtns"><button class="del" id="pdel">Delete pin</button><button class="no" id="pcl">Close</button></div>`;
+      sheet.classList.add('show');
+      document.getElementById('pcl').onclick = closeSheet;
+      document.getElementById('pdel').onclick = () => { send({type: 'pindel', id: p.id}); closeSheet(); };
+    };
+    pinMks.push(new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat([p.lon, p.lat]).addTo(map));
+  }
+};
+window.kzFocus = (lat, lon) => map.jumpTo({center: [lon, lat], zoom: 15});
+window.kzPinMode = on => pinMode(on);
+
+/* ---------- Ask Kore, offline: places, US cities with states, nearest hospital/gas/...; all from files on this phone ---------- */
+const STATES = {alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE',florida:'FL',georgia:'GA',
+  hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',
+  michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ',
+  'new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI',
+  'south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',
+  wisconsin:'WI',wyoming:'WY','district of columbia':'DC','washington dc':'DC'};
+const ABBR = new Set(Object.values(STATES));
+const AUX = {};
+const getJ = async k => AUX[k] || (AUX[k] = await fetch(O + '/data/' + k + '.json').then(r => r.json()).catch(() => null));
+const kmTo = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin(a * r) * Math.sin(c * r) + Math.cos(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return 6371 * Math.acos(Math.max(-1, Math.min(1, x))); };
+async function statesNear(lat, lon) {
+  const c = await getJ('us_counties'); if (!c || lat < 18 || lat > 72 || lon > -65) return new Set();
+  const pts = AUX._cty || (AUX._cty = Object.values(c).map(v => [v[1], v[3], v[2]]));
+  return new Set(pts.map(p => [(p[1] - lat) ** 2 + ((p[2] - lon) * .8) ** 2, p[0]]).sort((a, b) => a[0] - b[0]).slice(0, 4).filter(x => x[0] < 2.5).map(x => x[1]));
+}
+function splitState(q) {
+  const t = q.toLowerCase().replace(/[,.]/g, ' ').split(/\s+/).filter(Boolean);
+  for (const n of [3, 2, 1]) {
+    if (t.length <= n) continue;
+    const tail = t.slice(-n).join(' ');
+    let st = STATES[tail];
+    if (!st && n === 1 && ABBR.has(tail.toUpperCase()) && (!['in','or','me','oh','hi','ok','la','de','pa'].includes(tail) || /,\s*\w\w\s*$/.test(q))) st = tail.toUpperCase();
+    if (st) return [t.slice(0, -n).join(' '), st];
+  }
+  return [q, null];
+}
+const whole = (name, words) => words.every(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(name));
+const TOWNISH = new Set(['locality','city','town','village','hamlet','suburb','neighbourhood','administrative','county','island','region','country','state']);
+async function osearch(q, ref, limit = 12) {
+  let [base, st] = splitState(q); if (!st) base = q;
+  const raw = (await fetch(O + '/search?q=' + encodeURIComponent(base)).then(r => r.json()).catch(() => ({results: []}))).results || [];
+  const ql = base.toLowerCase().trim();
+  let res = raw.map(r => { const nl = r.name.toLowerCase(); let sc = +r.rank || 0;
+    sc += nl === ql ? 40 : nl.startsWith(ql) ? 14 : (' ' + nl).includes(' ' + ql) ? 10 : 0;
+    const km = ref ? kmTo(ref.lat, ref.lon, r.lat, r.lon) : null; if (km != null) sc -= 8 * Math.log10(1 + km);
+    return {...r, km, score: sc}; }).sort((a, b) => b.score - a.score);
+  if (st) { const keep = []; for (const r of res.slice(0, 80)) if ((await statesNear(r.lat, r.lon)).has(st)) keep.push(r);
+    res = [...keep.filter(r => TOWNISH.has(r.kind)), ...keep.filter(r => !TOWNISH.has(r.kind))]; }
+  const usp = await getJ('us_places');
+  if (usp) { const by = AUX._usp || (AUX._usp = usp.places.reduce((m, p) => ((m[p[0].toLowerCase()] = m[p[0].toLowerCase()] || []).push(p), m), {}));
+    let cen = (by[ql] || []).filter(p => !st || p[1] === st);
+    cen.sort((a, b) => st ? b[4] - a[4] : ((b[4] > 20) - (a[4] > 20)) || (ref ? kmTo(ref.lat, ref.lon, a[2], a[3]) - kmTo(ref.lat, ref.lon, b[2], b[3]) : 0));
+    const add = cen.slice(0, 6).filter(p => !res.some(r => TOWNISH.has(r.kind) && Math.abs(r.lat - p[2]) < .15 && Math.abs(r.lon - p[3]) < .15))
+      .map(p => ({name: `${p[0]}, ${p[1]}`, kind: 'city', lat: p[2], lon: p[3], km: ref ? kmTo(ref.lat, ref.lon, p[2], p[3]) : null, census: 1}));
+    const towns = res.filter(r => TOWNISH.has(r.kind));
+    res = st ? [...towns, ...add, ...res.filter(r => !towns.includes(r))] : res.length && res[0].name.toLowerCase().startsWith(ql) ? [res[0], ...add, ...res.slice(1)] : [...add, ...res];
+  }
+  const out = [];
+  for (const r of res.slice(0, limit + 6)) {
+    if ((r.kind === 'locality' || r.kind === 'administrative') && !/, [A-Z]{2}$/.test(r.name)) { const ss = await statesNear(r.lat, r.lon); const s1 = st && ss.has(st) ? st : [...ss][0]; if (s1) r.name += ', ' + s1; }
+    if (r.kind === 'locality') r.kind = 'city';
+    if (!out.some(o => o.name === r.name && Math.abs(o.lat - r.lat) < .2 && Math.abs(o.lon - r.lon) < .2)) out.push(r);
+  }
+  return out.slice(0, limit);
+}
+async function oplace(q, ref) {
+  q = q.toLowerCase().replace(/\s+/g, ' ').trim(); if (!q) return [null, [], ''];
+  const words = q.split(' '), r = await osearch(q, ref, 8);
+  if (splitState(q)[1]) return [r[0] || null, r, ''];
+  const good = r.filter(x => whole(x.name, words)); if (good.length) return [good[0], good, ''];
+  const parts = q.split(/\s+(?:by|near|in|at|on|around|off)\s+/);
+  const splits = parts.length > 1 ? [[parts[0], parts[parts.length - 1]]] : [];
+  for (let k = words.length - 1; k > 0; k--) splits.push([words.slice(0, k).join(' '), words.slice(k).join(' ')]);
+  let town = null;
+  for (const [thing, area] of splits) {
+    let a = (await osearch(area, ref, 10)).filter(x => whole(x.name, area.split(' ')));
+    a = a.filter(x => TOWNISH.has(x.kind) || x.kind === 'city').length ? a.filter(x => TOWNISH.has(x.kind) || x.kind === 'city') : a;
+    if (!a.length) continue;
+    const A = a[0]; if (!town || area.length > town[1].length) town = [A, area, thing];
+    const t = (await osearch(thing, A, 12)).filter(x => kmTo(A.lat, A.lon, x.lat, x.lon) < 25 && whole(x.name, thing.split(' ')));
+    if (t.length) return [t[0], t, ''];
+  }
+  if (town) return [town[0], [town[0]], town[2]];
+  const near = r.filter(x => whole(x.name, words.slice(0, -1).length ? words.slice(0, -1) : words));
+  return near.length ? [near[0], near, ''] : [null, [], ''];
+}
+const KINDS = [['hospital', /hospitals?|emergency room|\ber\b/], ['clinic', /urgent ?care|clinics?|walk[- ]in/], ['shelter', /shelters?/],
+  ['gas', /gas( station)?s?|fuel/], ['pharmacy', /pharmac(y|ies)|drug ?stores?|cvs|walgreens/], ['fire', /fire ?(station|department)s?/],
+  ['police', /police|sheriff/], ['grocery', /grocer(y|ies)|supermarkets?/], ['hardware', /hardware|home depot|lowe'?s/], ['water', /drinking water|water (station|tap)s?/]];
+const KLABEL = {gas: 'gas station', fire: 'fire station', police: 'police station', grocery: 'grocery store', hardware: 'hardware store', clinic: 'urgent care', water: 'water spot'};
+const FILL = /\b(yo|uh+|um+|hey|ok(ay)?|kore( zero)?|core( zero)?|please|real quick|right now|for me|can you|could you|would you|i want( to)?|i wanna|i need( to)?|let me see|let me|show me|show|pull up|pull|bring up|open|find( me)?|look ?up|search( for)?|get( me)?|go to|take me to|zoom (in )?(to|on)|zoom|fly to|where'?s|where is|what'?s|is there|are there|any|some|whatever|like|the|a|an|that|this|closest|nearest|near( by)?|nearby|close( by)?|around|by|at|on|in|of|to|is|up|i|see|what|how|me|and)\b/gi;
+const CAMW = /\b(cam|cams|camera|cameras|webcams?|traffic( ?cams?)?|live ?feed|video)\b/i;
+function oparse(text) {
+  const t = ' ' + text.toLowerCase().replace(/[?.!]+$/, '') + ' ';
+  const cam = CAMW.test(t);
+  let what = null; for (const [k, rx] of KINDS) if (rx.test(t) && /\b(nearest|closest|near|nearby|close|around|by|find|where)\b/.test(t)) { what = k; break; }
+  let anchor = /\b(near|by|around|close to|closest to|nearest to|to) (me|my location)\b|\bwhere i am\b|\bnearest\b|\bclosest\b/.test(t) && !/\b(take|show|bring|get) me to\b/.test(t) ? 'me' : null;
+  if (/\b(home|the house|my house|our house)\b/.test(t)) anchor = 'home';
+  let rest = t.replace(CAMW, ' ').replace(/\b(home|the house|my house|our house)\b/g, ' ').replace(/[^\w\s\-&']/g, ' ');
+  if (what) rest = rest.replace(KINDS.find(k => k[0] === what)[1], ' ');
+  const place = rest.replace(FILL, ' ').replace(/\b(station|stations|it|one|there|place|spot|area|now|quick|real)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return {cam, what, anchor, place};
+}
+let sMk = null, oRes = [];
+const ores = document.getElementById('ores'), oq = document.getElementById('oq'), okb = document.getElementById('okb');
+const ocard = h => { ores.hidden = !h; ores.innerHTML = h || ''; ores.classList.remove('fold'); };
+function ogo(r) {
+  if (!r) return; closeSheet();
+  const inFL = r.lon > FL[0] && r.lon < FL[2] && r.lat > FL[1] && r.lat < FL[3];   // detailed streets only for Florida
+  const z = r.kind === 'country' ? 4 : r.kind === 'region' ? 6 : !inFL ? 8 : r.kind === 'city' || r.kind === 'administrative' ? 12 : 15;
+  map.flyTo({center: [r.lon, r.lat], zoom: z, speed: 1.6, essential: true, offset: [0, 60]});
+  if (!sMk) { const e = document.createElement('div'); e.className = 'smk'; sMk = new maplibregl.Marker({element: e}); }
+  sMk.setLngLat([r.lon, r.lat]).addTo(map);
+}
+const mi = km => km == null ? '' : km * .621 < .1 ? 'here' : (km * .621 < 10 ? (km * .621).toFixed(1) : Math.round(km * .621).toLocaleString()) + ' mi';
+async function oask(text) {
+  text = (text || '').trim(); if (!text) return;
+  oq.blur(); okb.classList.add('busy'); ocard(`<div class="say">Looking for “${esc(text)}”…</div>`);
+  const p = oparse(text);
+  let me = null;
+  if (p.anchor === 'me' || (p.what && !p.place)) me = await new Promise(ok => navigator.geolocation ? navigator.geolocation.getCurrentPosition(x => ok({lat: x.coords.latitude, lon: x.coords.longitude}), () => ok(null), {timeout: 8000, maximumAge: 120000}) : ok(null));
+  const base = p.anchor === 'me' && me ? me : p.anchor === 'home' || p.anchor === 'me' ? HOME : {lat: map.getCenter().lat, lon: map.getCenter().lng};
+  const where = p.anchor === 'me' && me ? 'you' : p.anchor ? 'home' : 'here';
+  let say = '', res = [];
+  if (p.what && !p.place) {
+    const lp = (await getJ('local_places')) || {places: []};
+    res = lp.places.filter(q => q[2] === p.what).map(q => ({name: q[3], kind: q[4] || KLABEL[p.what] || p.what, lat: q[1], lon: q[0], km: kmTo(base.lat, base.lon, q[1], q[0])}))
+      .sort((a, b) => a.km - b.km).slice(0, 5);
+    const lab = KLABEL[p.what] || p.what;
+    say = res.length ? `Closest ${lab} to ${where}: ${res[0].name}, ${mi(res[0].km)}.` : `No ${lab} saved near ${where}.`;
+  } else {
+    const [spot, alts, missing] = await oplace(p.place || text, base);
+    res = alts.slice(0, 5);
+    if (!spot) say = `I couldn’t find “${p.place || text}” on the offline map.`;
+    else if (missing) say = `I couldn’t find “${missing}” there, so here’s ${spot.name}.`;
+    else say = spot.name;
+    if (spot && p.cam) say = say.replace(/\.?$/, '.') + ' Cameras need the Mac and internet, so here’s the spot.';
+  }
+  okb.classList.remove('busy');
+  oRes = res;
+  ocard(`<div class="say"><span>${esc(say)}</span><button aria-label="Close">✕</button></div>` + res.map((r, i) => `<button class="row${i ? '' : ' on'}" data-i="${i}"><span><b>${esc(r.name)}</b><small>${esc(r.kind || '')}</small></span><em>${mi(r.km)}</em></button>`).join('')
+    + (res.length > 1 ? `<button class="more">Show ${res.length - 1} more</button>` : ''));
+  ores.querySelector('.say button').onclick = () => ocard('');
+  ores.querySelectorAll('.row').forEach(b => b.onclick = () => { ores.querySelectorAll('.row').forEach(x => x.classList.toggle('on', x === b)); ores.classList.add('fold'); ogo(oRes[+b.dataset.i]); });
+  const mb = ores.querySelector('.more'); if (mb) mb.onclick = () => { ores.classList.toggle('fold'); mb.textContent = ores.classList.contains('fold') ? `Show ${res.length - 1} more` : 'Show fewer'; };
+  if (res.length > 1) ores.classList.add('fold');
+  if (res[0]) ogo(res[0]);
+}
+oq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); oask(oq.value); } });
+let hearing = false;
+okb.onclick = () => { const q = oq.value.trim(); if (q && !hearing) return oask(q); send({type: 'hear'}); };
+window.kzHearing = t => { hearing = true; okb.classList.add('rec'); oq.value = t; oq.placeholder = 'Listening… say a place'; };
+window.kzHeard = t => { hearing = false; okb.classList.remove('rec'); oq.placeholder = 'Ask Kore: a place or city'; t = (t || '').trim(); if (t) { oq.value = t; oask(t); } };
+window.kzHearFail = m => { hearing = false; okb.classList.remove('rec'); ocard(`<div class="say"><span>${esc(m)}</span><button aria-label="Close">✕</button></div>`); ores.querySelector('.say button').onclick = () => ocard(''); };
+</script></body></html>

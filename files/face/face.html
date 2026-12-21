@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#05080d;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(79,195,247,.06) 0 1px,transparent 1px 4px)}
+:root{--cy:50%}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#hud.full{opacity:1}
+#rings{position:absolute;left:50%;top:var(--cy);width:min(104vw,66vh);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+#rings circle{fill:none;stroke:#4fc3f7;vector-effect:non-scaling-stroke}
+#rings .spin{transform-box:fill-box;transform-origin:center;animation:spin 70s linear infinite}
+#rings .spin2{transform-box:fill-box;transform-origin:center;animation:spin 110s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#frame{position:absolute;left:7%;right:7%;top:calc(env(safe-area-inset-top,0px) + 12%);bottom:24%;overflow:hidden}
+#frame .b{position:absolute;width:22px;height:22px;border:0 solid rgba(79,195,247,.75)}
+#frame .tl{left:0;top:0;border-width:1.5px 0 0 1.5px}#frame .tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+#frame .bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}#frame .br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+#sweep{position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(79,195,247,.8),transparent);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{top:2%;opacity:0}12%{opacity:.7}88%{opacity:.7}100%{top:98%;opacity:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas><div id="scan"></div>
+<div id="hud"><svg id="rings" viewBox="-100 -100 200 200"><circle r="98" stroke-opacity=".24"/><circle class="spin" r="82" stroke-opacity=".42" stroke-dasharray="1.5 7"/><circle class="spin2" r="66" stroke-opacity=".32" stroke-dasharray="14 10 2 10"/></svg>
+<div id="frame"><i class="b tl"></i><i class="b tr"></i><i class="b bl"></i><i class="b br"></i><i id="sweep"></i></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const cv=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+renderer.setClearColor(0x05080d,1);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,1,0.01,50);
+scene.add(new THREE.HemisphereLight(0xfff1d6,0x1a1408,0.55));
+const key=new THREE.DirectionalLight(0xffe2b0,2.4);key.position.set(0.6,0.7,1.2);scene.add(key);
+const rim=new THREE.DirectionalLight(0x4fc3f7,2.2);rim.position.set(-1.2,0.4,-0.8);scene.add(rim);
+let head=null,root=null,dict=null,inf=null,fit=null,origMats=new Map();
+let mode='holo',state='listening',mouth=0,micLevel=0,theme='blue',shape={j:0,f:0,p:0,s:0},shapeT=0;
+const COL={gold:{wire:0xd4a64a,fill:0x4a3510,bg:0x0b0905},blue:{wire:0x4fc3f7,fill:0x0e3a5c,bg:0x05080d}};
+const holoMat=new THREE.MeshBasicMaterial({color:COL.blue.wire,wireframe:true,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false});
+const holoFill=new THREE.MeshBasicMaterial({color:COL.blue.fill,transparent:true,opacity:0.55,depthWrite:true});
+const holoDim=new THREE.MeshBasicMaterial({color:COL.blue.wire,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false});
+let lift=0;   // fraction of the head height to raise the face on screen (the call screen raises it so the header and buttons don't crowd it)
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(fit){const hh=fit.size.y*0.9,asp=w/h;const dv=hh/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));const dh=(fit.size.x*0.95)/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*asp);const d=Math.max(dv,dh);cam.position.set(0,fit.size.y*(0.04-lift),d);cam.lookAt(0,fit.size.y*(0.03-lift),0)}cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+const ktx2=new KTX2Loader().setTranscoderPath('jsm/libs/basis/').detectSupport(renderer);
+const loader=new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
+function applyMode(){
+  if(!root)return;
+  document.getElementById('scan').style.display=mode==='holo'?'block':'none';
+  root.traverse(o=>{if(!o.isMesh||o.userData.isWire)return;
+    if(mode!=='holo'){o.material=origMats.get(o);o.visible=true;return}
+    if(o===head)o.material=holoFill;else if(/teeth/i.test(o.name))o.visible=false;else o.material=holoDim});
+  if(head){
+    if(!head.userData.wire){const w=new THREE.Mesh(head.geometry,holoMat);w.userData.isWire=true;w.morphTargetInfluences=head.morphTargetInfluences;w.morphTargetDictionary=head.morphTargetDictionary;head.add(w);head.userData.wire=w}
+    head.userData.wire.visible=mode==='holo';
+  }
+}
+function applyTheme(){const c=COL[theme];renderer.setClearColor(c.bg,1);document.body.style.background='#'+c.bg.toString(16).padStart(6,'0');holoMat.color.setHex(c.wire);holoDim.color.setHex(c.wire);holoFill.color.setHex(c.fill);document.getElementById('scan').style.background='repeating-linear-gradient(0deg,rgba('+(theme==='gold'?'212,166,74':'79,195,247')+',.05) 0 1px,transparent 1px 4px)'}
+loader.load('facecap.glb',g=>{
+  root=g.scene;scene.add(root);
+  root.traverse(o=>{if(o.isMesh){origMats.set(o,o.material);if(o.morphTargetDictionary&&Object.keys(o.morphTargetDictionary).length>20)head=o}});
+  dict=head.morphTargetDictionary;inf=head.morphTargetInfluences;
+  const box=new THREE.Box3().setFromObject(root),size=new THREE.Vector3(),ctr=new THREE.Vector3();box.getSize(size);box.getCenter(ctr);
+  root.position.sub(ctr);fit={size};resize();applyMode();
+  window.webkit?.messageHandlers?.face?.postMessage('ready');window.parent!==window&&window.parent.postMessage('face:ready','*');
+},undefined,e=>window.webkit?.messageHandlers?.face?.postMessage('error: '+e));
+window.face={
+  setState:s=>{state=s},setMouth:v=>{mouth=v},setLevel:v=>{micLevel=v},setShape:(j,f,p,s)=>{shape={j,f,p,s};shapeT=performance.now()},
+  setMode:m=>{mode=m;applyMode()},setTheme:t=>{theme=t;applyTheme()},
+  setLift:v=>{lift=v;document.documentElement.style.setProperty('--cy',(50-90*v)+'%');resize()},   // raise the face
+  setHud:h=>{document.getElementById('hud').className=h==='full'?'full':''}                         // 'full' = rings + frame (call screen), anything else = none
+};
+const cur={};
+function set(n,v,k=0.35){if(!dict||!(n in dict))return;const i=dict[n];cur[n]=(cur[n]??0)+(v-(cur[n]??0))*k;inf[i]=cur[n]}
+let nextBlink=2,blinkT=-1,vis='a',visT=0,lastT=performance.now()/1000;
+// Eye drift and blink timing are taken from tracking of a real person talking to a camera:
+// a blink about every 4 s but irregular (0.7-9 s), ~0.2 s long; a small gaze shift about every 4 s with slow drift between.
+let gx=0,gy=0,gtx=0,gty=0,nextGaze=1.5;
+function blinkGap(){return Math.random()<0.2?0.5+Math.random()*0.7:2+Math.random()*5.5}
+function tick(){
+  requestAnimationFrame(tick);
+  const t=performance.now()/1000,dt=Math.min(0.1,Math.max(0.001,t-lastT));lastT=t;
+  if(head){
+    let jaw=0,fun=0,puck=0,smile=0.12,brow=0,lookUp=0,squint=0,tilt=0,yaw=Math.sin(t*0.4)*0.06,pitch=Math.sin(t*0.55)*0.025;
+    if(state==='listening'||state==='hearing'){smile=0.18;brow=0.18+0.05*Math.sin(t*1.7)+micLevel*0.25;pitch+=-0.03+0.03*Math.max(0,Math.sin(t*0.9));jaw=0.02}
+    else if(state==='thinking'){lookUp=0.5;brow=0.3;smile=0.02;squint=0.15;tilt=0.08*Math.sin(t*0.6);yaw=0.14*Math.sin(t*0.5)}
+    else if(state==='speaking'){
+      if(t>visT){visT=t+0.09+Math.random()*0.12;vis=['a','o','e','u','m'][Math.floor(Math.random()*5)]}
+      const open=Math.min(1,mouth*1.6);
+      if(performance.now()-shapeT<250){   // real lip-sync: the mouth shape comes from the audio that is playing
+        // a real person's jaw peaks around 0.35-0.5 when talking, so scale the audio shape down to a human range
+        jaw=Math.min(0.6,shape.j*0.7);fun=Math.min(0.7,shape.f*0.7);puck=Math.min(0.7,shape.p*0.7);smile=0.05+shape.s*0.35;brow=0.08+0.1*Math.min(1,shape.j*1.5);
+      }else{
+        jaw=vis==='m'?open*0.2:open*0.6;fun=vis==='o'?open*0.7:0;puck=vis==='u'?open*0.6:0;smile=vis==='e'?0.25+open*0.25:0.1;brow=0.12+0.12*open;
+      }
+    }
+    const lip=state==='speaking'&&performance.now()-shapeT<250;
+    set('jawOpen',jaw,lip?0.65:0.5);set('mouthFunnel',fun,lip?0.6:0.4);set('mouthPucker',puck,lip?0.6:0.4);
+    set('mouthSmile_L',smile,0.2);set('mouthSmile_R',smile,0.2);
+    set('browInnerUp',brow,0.15);set('browOuterUp_L',brow*0.6,0.15);set('browOuterUp_R',brow*0.6,0.15);
+    // gaze: slow drift plus a small shift every few seconds; a longer glance away now and then while thinking or talking
+    if(t>nextGaze){
+      const away=(state==='thinking'||state==='speaking')&&Math.random()<0.25;
+      gtx=(Math.random()-0.5)*(away?0.8:0.4);gty=(Math.random()-0.5)*(away?0.6:0.4)+(state==='thinking'?0.15:0);
+      nextGaze=t+(away?0.8+Math.random()*0.8:1.5+Math.random()*3.5);
+    }
+    gx+=(gtx-gx)*Math.min(1,dt*9);gy+=(gty-gy)*Math.min(1,dt*9);
+    const dx=gx+0.02*Math.sin(t*0.9)+0.012*Math.sin(t*2.3),dy=gy+0.015*Math.sin(t*0.7+1);
+    const up=Math.max(0,dy)+lookUp,down=Math.max(0,-dy);
+    set('eyeLookUp_L',up,0.5);set('eyeLookUp_R',up,0.5);set('eyeLookDown_L',down,0.5);set('eyeLookDown_R',down,0.5);
+    set('eyeLookOut_L',Math.max(0,dx),0.5);set('eyeLookIn_R',Math.max(0,dx),0.5);
+    set('eyeLookIn_L',Math.max(0,-dx),0.5);set('eyeLookOut_R',Math.max(0,-dx),0.5);
+    set('eyeSquint_L',squint,0.1);set('eyeSquint_R',squint,0.1);
+    // blink: irregular spacing, quick close (~0.07 s) then slower open (~0.15 s), timed in seconds so it looks the same at 60 or 120 Hz
+    if(blinkT<0&&t>nextBlink){blinkT=0;nextBlink=t+blinkGap()}
+    let bl=0;if(blinkT>=0){blinkT+=dt;bl=blinkT<0.07?blinkT/0.07:1-(blinkT-0.07)/0.15;if(blinkT>0.22){blinkT=-1;bl=0}}
+    set('eyeBlink_L',Math.max(0,bl),0.9);set('eyeBlink_R',Math.max(0,bl),0.9);
+    root.rotation.y+=(yaw-root.rotation.y)*0.05;root.rotation.x+=(pitch-root.rotation.x)*0.05;root.rotation.z+=(tilt-root.rotation.z)*0.05;
+  }
+  renderer.render(scene,cam);
+}
+applyTheme();resize();tick();
+</script></body></html>

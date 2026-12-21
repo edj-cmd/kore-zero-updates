@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-18",
+  "map": null,
+  "starter": true,
+  "plans": [
+    {
+      "title": "Draw your house map",
+      "when": "Start here. Takes about 15 minutes.",
+      "steps": [
+        "Tap the house map above. Use Walls to draw the outside of your home, then the inside walls. It doesn't need to be exact.",
+        "Name each room with Room name: Kitchen, Living room, each bedroom, Garage.",
+        "Walk through the house and find the main breaker panel. Mark it with the ⚡ Breaker panel marker.",
+        "Find the main water shut-off (often by the water heater, in the garage, or near the street) and mark it.",
+        "If you have natural gas or propane, find the shut-off at the meter or tank and mark it. Only turn gas off if you smell gas or are told to.",
+        "Mark where your fire extinguishers, first aid kit, flashlights, water, food and batteries really are.",
+        "Mark every way out with Exit: doors, and windows you can climb through. Aim for two ways out of every bedroom.",
+        "Pick a meeting spot outside, like a neighbor's mailbox, and mark it with Meet here. Everyone goes there if you have to leave fast.",
+        "Show the map to everyone who lives with you, so they know where things are too."
+      ]
+    },
+    {
+      "title": "Where to keep things",
+      "when": "Set up once, then check every few months",
+      "steps": [
+        "Generator: outside only, at least 20 feet from the house, with the exhaust pointed away from doors and windows. Never in a garage, porch or carport, even with the door open.",
+        "Carbon monoxide alarms: one on every floor and near the bedrooms, with fresh batteries.",
+        "Gas cans and propane tanks: outside or in a detached shed, away from the house and anything that makes a flame. Never inside.",
+        "Water: 1 gallon per person per day, for 2 weeks if you can. Keep it somewhere cool and dark that you can reach easily.",
+        "Food: shelf-stable food you already like to eat, plus a manual can opener, kept near the water.",
+        "Fire extinguisher: in the kitchen near a way out, not right above the stove. Keep another one in the garage.",
+        "First aid kit and medicines: in one central spot everyone knows, plus a small kit in the car.",
+        "Flashlights: one in each bedroom and one in the kitchen, so nobody has to search in the dark.",
+        "Battery or power station: in the room where you'll use it, charged and away from water.",
+        "Important papers (IDs, insurance, deed or lease): in a waterproof bag you can grab on the way out."
+      ]
+    },
+    {
+      "title": "Power is out",
+      "when": "Any outage: storm, grid problem, broken equipment",
+      "steps": [
+        "Start the Outage clock above. Check whether your neighbors are out too. If it's only your home, check the breaker panel.",
+        "Keep the fridge and freezer closed. A closed fridge stays cold about 4 hours; a full freezer about 2 days.",
+        "Use flashlights and battery lanterns, not candles.",
+        "Unplug TVs, computers and other electronics so a surge can't damage them when the power comes back.",
+        "Running a generator? Outside, 20+ feet from the house, exhaust pointed away. Run outdoor extension cords to what you need. Carbon monoxide alarms on.",
+        "Charge phones while you can. Send texts instead of calling; they get through more easily.",
+        "Report the outage to your power company and check its outage map for updates.",
+        "Throw out fridge food that has been warmer than 40°F for more than 2 hours."
+      ]
+    },
+    {
+      "title": "Hurricane coming",
+      "when": "1 to 3 days before a hurricane or tropical storm",
+      "steps": [
+        "Check your local evacuation zone and follow official orders. If you're told to leave, leave.",
+        "Charge everything: phones, power banks, power station, flashlights.",
+        "Fill up the car and any gas cans. Get some cash in small bills.",
+        "Fill water containers. Freeze bottles of water to help keep the fridge cold longer.",
+        "Bring in or tie down outdoor furniture and anything else the wind can pick up.",
+        "Refill medicines, and have pet food and water ready.",
+        "During the storm, stay inside and away from windows. Never walk or drive through floodwater.",
+        "Afterward, stay away from downed power lines and report them to the power company."
+      ],
+      "hazard": "hurricane"
+    },
+    {
+      "title": "Tornado warning",
+      "hazard": "tornado",
+      "when": "When a tornado warning is issued for your area",
+      "steps": [
+        "Go now to your safe spot: a basement, or a small room with no windows on the lowest floor (bathroom, closet, inner hallway).",
+        "Get under something sturdy and cover your head and neck with your arms, a mattress or blankets. Wear shoes.",
+        "Mobile homes are not safe in a tornado. Go to a sturdy building or storm shelter before it arrives.",
+        "In a car with no shelter nearby: buckle up, get below the windows and cover your head. Never shelter under a bridge.",
+        "Stay put until the warning ends. Then watch for downed power lines, broken glass and gas smells.",
+        "Pick your safe spot ahead of time and mark it on your house map so everyone knows it."
+      ]
+    },
+    {
+      "title": "Winter storm or deep freeze",
+      "hazard": "winter",
+      "when": "1 to 2 days before snow, ice or a hard freeze",
+      "steps": [
+        "Let faucets drip on outside walls and open the cabinet doors under the sinks so pipes don't freeze.",
+        "Know where your main water shut-off is (it's on your house map) in case a pipe bursts.",
+        "Have warm layers, blankets and sleeping bags ready. Pick one room to keep warm if the power goes out.",
+        "Never heat the house with a stove, oven, grill or generator. Carbon monoxide alarms on every floor.",
+        "Keep the car's gas tank full, with a blanket, scraper and snacks in the car.",
+        "Stock up on water, food and medicine for several days in case the roads are closed."
+      ]
+    },
+    {
+      "title": "Wildfire nearby",
+      "hazard": "wildfire",
+      "when": "When fire is in your area or a red flag warning is issued",
+      "steps": [
+        "Know two ways out of your neighborhood. Leave early if you are told to, or if you feel unsafe.",
+        "Pack a go-bag: water, medicines, phone chargers, important papers, masks (N95), clothes and pet supplies.",
+        "Park the car facing out with a full tank. Keep the keys where you can grab them.",
+        "Close all windows and doors. Move furniture, doormats and anything that burns away from the house.",
+        "When smoke is heavy, stay inside with windows shut and run an air purifier if you have one.",
+        "Follow your county's evacuation orders and sign up for its emergency alerts."
+      ]
+    },
+    {
+      "title": "Earthquake",
+      "hazard": "earthquake",
+      "when": "During and right after an earthquake",
+      "steps": [
+        "Drop to your hands and knees, cover your head and neck under a sturdy table, and hold on until the shaking stops.",
+        "Stay inside. Don't run outside or stand in a doorway.",
+        "After the shaking: check people for injuries and expect aftershocks.",
+        "Smell gas? Get everyone out and turn off the gas at the meter (on your house map). Don't use switches or flames.",
+        "Check for damaged water lines and broken glass. Wear shoes.",
+        "Secure tall furniture, water heaters and heavy items to the walls ahead of time."
+      ]
+    },
+    {
+      "title": "Extreme heat",
+      "hazard": "heat",
+      "when": "When a heat advisory or warning is issued",
+      "steps": [
+        "Stay in air conditioning during the hottest hours. Find a cooling center or library if your power is out.",
+        "Drink water often, even if you aren't thirsty. Avoid alcohol and heavy meals.",
+        "Never leave a person or pet in a parked car, even for a minute.",
+        "Check on older neighbors, babies and anyone sick at least twice a day.",
+        "Signs of heat stroke (confusion, hot dry skin, passing out) need 911. Cool the person with water and ice while you wait.",
+        "Keep pets inside or in the shade with plenty of water."
+      ]
+    },
+    {
+      "title": "Flooding",
+      "hazard": "flood",
+      "when": "When flood watches or warnings are issued",
+      "steps": [
+        "Never walk or drive through flood water. Six inches can knock you down; a foot can float a car.",
+        "Move important papers, medicines and electronics up high.",
+        "If water is coming in, turn off power at the breaker panel only if you can reach it while standing on dry ground.",
+        "Know your evacuation route to higher ground and leave if you are told to.",
+        "After a flood, treat the water from your tap as unsafe until your water utility says it's okay.",
+        "Take photos of damage for insurance before you clean up."
+      ]
+    }
+  ]
+}

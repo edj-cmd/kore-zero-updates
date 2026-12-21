@@ -1,0 +1,128 @@
+{
+ "stages": [
+  {
+   "id": "s0",
+   "from_h": 0,
+   "to_h": 1,
+   "title": "Right away",
+   "steps": [
+    {
+     "id": "c1",
+     "text": "Check whether neighbors are out too (if only your house, check the breaker panel)"
+    },
+    {
+     "id": "c2",
+     "text": "Fill bathtubs, pitchers and jugs while there is still water pressure"
+    },
+    {
+     "id": "c3",
+     "text": "Keep the fridge and freezer closed: about 4 hours safe in the fridge, 48 in a full freezer (24 if half full)"
+    },
+    {
+     "id": "c4",
+     "text": "Unplug TVs and computers so the surge when power returns cannot damage them"
+    },
+    {
+     "id": "c5",
+     "text": "Text family that you are OK (texts get through when calls do not)"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "from_h": 1,
+   "to_h": 6,
+   "title": "First hours",
+   "steps": [
+    {
+     "id": "c6",
+     "text": "Charge phones and power banks while cell service still works"
+    },
+    {
+     "id": "c7",
+     "text": "Turn on the weather radio: 162.400 MHz (Daytona Beach) or 162.475 MHz (Orlando)"
+    },
+    {
+     "id": "c8",
+     "text": "Get cash if a nearby ATM still works"
+    },
+    {
+     "id": "c9",
+     "text": "Fill the car if gas stations are still pumping"
+    },
+    {
+     "id": "c10",
+     "text": "Put the food you will eat first in a cooler with ice"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "from_h": 6,
+   "to_h": 24,
+   "title": "Day 1",
+   "steps": [
+    {
+     "id": "c11",
+     "text": "Run only the \"must run\" devices from the Power tab"
+    },
+    {
+     "id": "c12",
+     "text": "Generator outside only, at least 20 feet from windows and doors; carbon monoxide alarm on"
+    },
+    {
+     "id": "c13",
+     "text": "Check on neighbors, especially older people"
+    },
+    {
+     "id": "c14",
+     "text": "Expect cell service to get spotty as tower batteries run down: use the radio check-in times"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "from_h": 24,
+   "to_h": 72,
+   "title": "Days 2 to 3",
+   "steps": [
+    {
+     "id": "c15",
+     "text": "Throw out fridge food that has been above 40°F for more than 2 hours"
+    },
+    {
+     "id": "c16",
+     "text": "Ration water to your plan (see the numbers above)"
+    },
+    {
+     "id": "c17",
+     "text": "Listen for boil-water notices before drinking tap water"
+    },
+    {
+     "id": "c18",
+     "text": "Keep the set radio check-in times with family"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "from_h": 72,
+   "to_h": null,
+   "title": "Day 4 and on",
+   "steps": [
+    {
+     "id": "c19",
+     "text": "Decide: stay, or go to family or a shelter outside the outage area"
+    },
+    {
+     "id": "c20",
+     "text": "Refill prescriptions before they run out"
+    },
+    {
+     "id": "c21",
+     "text": "Recharge the power station from solar or the car if you can"
+    }
+   ]
+  }
+ ]
+}
